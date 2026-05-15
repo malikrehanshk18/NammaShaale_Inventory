@@ -19,6 +19,10 @@ class AuthViewModel @Inject constructor(
     val authState: StateFlow<AuthState> = _authState
 
     fun login(username: String, passwordHash: String) {
+        if (username.isBlank() || passwordHash.isBlank()) {
+            _authState.value = AuthState.Error("Username and password cannot be empty")
+            return
+        }
         viewModelScope.launch {
             _authState.value = AuthState.Loading
             try {
@@ -35,6 +39,10 @@ class AuthViewModel @Inject constructor(
     }
 
     fun register(username: String, passwordHash: String) {
+        if (username.isBlank() || passwordHash.isBlank()) {
+            _authState.value = AuthState.Error("Username and password cannot be empty")
+            return
+        }
         viewModelScope.launch {
             _authState.value = AuthState.Loading
             try {

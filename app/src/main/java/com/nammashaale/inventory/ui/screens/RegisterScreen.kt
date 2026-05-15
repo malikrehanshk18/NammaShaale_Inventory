@@ -57,6 +57,11 @@ fun RegisterScreen(
             )
             Spacer(modifier = Modifier.height(24.dp))
             
+            if (authState is AuthViewModel.AuthState.Error) {
+                Text((authState as AuthViewModel.AuthState.Error).message, color = MaterialTheme.colorScheme.error)
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+            
             Button(
                 onClick = { viewModel.register(username, password) },
                 modifier = Modifier.fillMaxWidth()
